@@ -828,18 +828,18 @@ stops.forEach(([l,t])=>{const b=document.createElement('button');b.setAttribute(
   b.onmouseenter=()=>{hoverLabel=l};b.onmouseleave=()=>{hoverLabel=null};nav.insertBefore(b,navLabel)});
 const SPD=1.2; // scroll distance per slide, in screen heights
 // a slow, eased move between slides (the browser's own smooth scroll is too quick)
-let goRaf=0;
+let goRaf=0,goTo=null;
 function go(t){
-  cancelAnimationFrame(goRaf);
+  cancelAnimationFrame(goRaf);goTo=t;
   const from=scrollY,to=t*innerHeight*SPD,dist=Math.abs(to-from)/(innerHeight*SPD);
   const dur=Math.min(1800,650+dist*450),t0=performance.now();
   const step=now=>{const k=Math.min(1,(now-t0)/dur),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
-    window.scrollTo(0,from+(to-from)*e);if(k<1)goRaf=requestAnimationFrame(step)};
+    window.scrollTo(0,from+(to-from)*e);if(k<1)goRaf=requestAnimationFrame(step);else goTo=null};
   goRaf=requestAnimationFrame(step);
 }
 window.go=go;
-addEventListener('wheel',()=>cancelAnimationFrame(goRaf),{passive:true});
-addEventListener('touchstart',()=>cancelAnimationFrame(goRaf),{passive:true});
+addEventListener('wheel',()=>{cancelAnimationFrame(goRaf);goTo=null},{passive:true});
+addEventListener('touchstart',()=>{cancelAnimationFrame(goRaf);goTo=null},{passive:true});
 addEventListener('keydown',e=>{
   if(viewerMode){
     if(e.key==='Escape')closeViewer();
@@ -848,9 +848,17 @@ addEventListener('keydown',e=>{
     if(['ArrowDown','ArrowUp','PageDown','PageUp',' '].includes(e.key))e.preventDefault();
     return;
   }
-  const p=scrollY/(innerHeight*SPD);
-  if(['ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();const n=stops.find(s=>s[1]>p+.05);if(n)go(n[1])}
-  if(['ArrowUp','PageUp'].includes(e.key)){e.preventDefault();const n=[...stops].reverse().find(s=>s[1]<p-.05);go(n?n[1]:0)}
+  // keyboard: next = ↓ / ← (RTL) / PageDown / Space / Enter; back = ↑ / → / PageUp / Shift+Space / Shift+Enter / Backspace
+  if(e.target.closest&&e.target.closest('button,a,input,textarea,select,iframe')&&(e.key==='Enter'||e.key===' '))return;
+  const k=e.key,sh=e.shiftKey;
+  const next=['ArrowDown','ArrowLeft','PageDown'].includes(k)||((k===' '||k==='Enter')&&!sh);
+  const prev=['ArrowUp','ArrowRight','PageUp','Backspace'].includes(k)||((k===' '||k==='Enter')&&sh);
+  if(!next&&!prev)return;
+  e.preventDefault();
+  // count from where the page is heading, so quick presses step one slide each
+  const p=goTo!=null?goTo:scrollY/(innerHeight*SPD);
+  if(next){const n=stops.find(s=>s[1]>p+.05);if(n)go(n[1])}
+  else{const n=[...stops].reverse().find(s=>s[1]<p-.05);go(n?n[1]:0)}
 });
 
 /* ---------- summary diagram ---------- */
