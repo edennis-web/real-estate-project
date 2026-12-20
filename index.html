@@ -211,11 +211,6 @@ ol.list small{display:block;font-size:14px;font-weight:300;color:rgba(var(--fg-r
 .panel.center h2{font-size:clamp(30px,3.2vw,56px);line-height:1.1}
 .qTitle{font-size:clamp(64px,9vw,160px)!important;line-height:.9!important;margin:0 0 40px!important}
 
-/* scroll cue */
-.cue{position:absolute;bottom:5vh;right:50%;transform:translateX(50%);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.1em;color:rgba(var(--fg-rgb),.65);z-index:10}
-.cue .m{width:22px;height:34px;border:1.5px solid rgba(var(--fg-rgb),.6);border-radius:12px;position:relative}
-.cue .m::after{content:"";position:absolute;top:6px;left:50%;width:3px;height:7px;background:var(--accent);border-radius:2px;transform:translateX(-50%);animation:wheel 1.6s infinite}
-@keyframes wheel{0%{opacity:0;transform:translate(-50%,-2px)}30%{opacity:1}100%{opacity:0;transform:translate(-50%,10px)}}
 
 /* ===== OUTPUT DECK ===== */
 #cubeWrap{position:absolute;width:var(--s);height:var(--s);perspective:2200px;z-index:5;pointer-events:none}
@@ -428,7 +423,6 @@ ol.list small{display:block;font-size:14px;font-weight:300;color:rgba(var(--fg-r
 @media (max-width:900px), (max-aspect-ratio:1/1){
   :root{--s:min(30vh,66vw);--gut:6vw}
   .sky{height:11vh}
-  .cue{display:none}
   header .moveo span{font-size:16px}
   nav.steps{display:none}
   .panel,.panel.hero{right:var(--gut);width:calc(100vw - 2*var(--gut));top:auto;bottom:calc(8vh + 18px)}
@@ -659,7 +653,6 @@ ol.list small{display:block;font-size:14px;font-weight:300;color:rgba(var(--fg-r
     <button class="cta ghost" onclick="go(0)">לצפייה מההתחלה ↺</button>
   </section>
 
-  <div class="cue" id="cue"><div class="m"></div>גללו כדי להתחיל</div>
 </div>
 
 <!-- ===== LARGE VIEWER ===== -->
@@ -924,7 +917,7 @@ const cardHomeWide=[[14,50,-5],[30.5,46,3],[47,50,6]], cardHomeNarrow=[[22,32,-5
 
 const wrap=$('#cubeWrap'),cube=$('#cube'),core=$('#core'),beam=$('#beam'),fly=$('#fly'),bookPlan=$('#bookPlan');
 const panels=$$('.panel'),cards=$$('.card'),tints=$$('.tint'),faces=$$('.face[data-face]');
-const navBtns=[...nav.querySelectorAll('button')],bar=$('#bar'),cue=$('#cue'),statusLis=$$('#status li');
+const navBtns=[...nav.querySelectorAll('button')],bar=$('#bar'),statusLis=$$('#status li');
 const skyB=$('#skyBack'),skyF=$('#skyFront');
 panels.forEach(pn=>pn.w=pn.dataset.w.split(',').map(Number));
 
@@ -941,7 +934,6 @@ function frame(now){
   skyB.style.transform=`translateX(${-p*1}vw)`;
   skyF.style.transform=`translateX(${-p*2.2}vw)`;
   bar.style.width=(clamp(p/15)*100)+'%';
-  cue.style.opacity=1-seg(p,.05,.35);
 
   // output deck: position/scale from K, gentle mouse tilt only on the opening screen
   let [,,sc,cx,cy]=cubeAt(p);
