@@ -968,7 +968,8 @@ function frame(now){
     else{const t=Math.min(1,-d);x=-t*S*1.1;y=t*S*.1;rot=-t*16;o=1-t;z=30}
     // opening fan, in product order read right to left: 01 plan on top at the right, 04 tour at the back on the left
     // a tight arc, like a hand of cards: each card turns around a point below the deck
-    const c=2-i,a=c*8*Math.PI/180;x+=Math.sin(a)*S*.7*fan;y+=(1-Math.cos(a))*S*.7*fan;rot+=c*8*fan;
+    // the fan shows the four products; the colored plan (part of the sales plan) waits behind the booklet
+    const c=1.5-(i?i-1:0),a=c*9*Math.PI/180;x+=Math.sin(a)*S*.7*fan;y+=(1-Math.cos(a))*S*.7*fan;rot+=c*9*fan;if(i===0)o*=1-fan;
     // processing shuffle
     if(circ>0){
       // a hollow 3D ring (like a tube seen from the side): the cards stand on a cylinder and the ring turns once
