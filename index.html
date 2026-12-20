@@ -227,7 +227,7 @@ ol.list small{display:block;font-size:14px;font-weight:300;color:rgba(var(--fg-r
 .tint>i{position:absolute;right:7%;bottom:7%;width:42%;height:calc(var(--s)*.035);color:var(--cc);z-index:1}
 .tint>i svg{display:block;width:100%;height:100%;overflow:visible}
 .f-front{--cc:var(--c1);--on-cc:var(--fg)}
-.f-top{--cc:var(--c2)}
+.f-top{--cc:var(--c1);--on-cc:var(--fg)}
 .f-left{--cc:var(--c3)}
 .f-back{--cc:var(--c4)}
 .f-right{--cc:var(--c5);--on-cc:var(--fg)}
@@ -241,7 +241,7 @@ ol.list small{display:block;font-size:14px;font-weight:300;color:rgba(var(--fg-r
 /* face: colored plan sheet */
 .sheet{position:absolute;inset:0;background:var(--cream);display:flex;flex-direction:column}
 .sheet-head{padding:4.5% 6% 3% 16%;border-bottom:1px solid rgba(var(--fg-rgb),.15)}
-.sheet-head small{display:block;font-size:calc(var(--s)*.022);letter-spacing:.12em;color:var(--accent-text);font-weight:700}
+.sheet-head small{display:table;margin-inline-start:auto;font-size:calc(var(--s)*.02);letter-spacing:.04em;line-height:1;padding:.35em .6em;border-radius:.38em;background:var(--c1);color:var(--fg);font-weight:500;margin-bottom:.35em}
 .sheet-head b{display:block;font-size:calc(var(--s)*.055);font-weight:900;color:var(--fg);line-height:1.05}
 .cmp{position:relative;flex:1;margin:3% 6% 0;overflow:hidden;cursor:ew-resize;touch-action:none;background:#fff}
 .cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-drag:none}
